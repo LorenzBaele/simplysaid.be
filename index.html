@@ -1,63 +1,159 @@
 <!doctype html>
-<html lang="nl">
+<html lang="nl-BE">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simply Said | Simply Red tributeband</title>
-<meta name="description" content="Simply Said, een Simply Red tributeband. Agenda en video’s.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Jost:wght@300&display=swap" rel="stylesheet">
+<meta name="description" content="Simply Said, een Simply Red tributeband. De grote hits van Simply Red live, met acht muzikanten. Bekijk de agenda en boek ons voor je feest of evenement.">
+<meta name="theme-color" content="#F0F0EF">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/jost-300-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-tight-latin.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="site-header">
-  <nav class="pill" aria-label="Hoofdmenu">
+<!-- The menu. When you scroll down, the big "Simply Said" title below shrinks and slides into this bar (script.js, "Title into the menu"). -->
+<header class="site-header" id="nav">
+  <nav class="pill" id="pill" aria-label="Hoofdmenu">
     <a href="#agenda">Agenda</a>
-    <a href="#videos">Video’s</a>
+    <a href="#band">De band</a>
+    <a href="#media">Media</a>
+    <a class="pill-book" href="#boeken">Boek ons</a>
   </nav>
 </header>
 
+<div class="title-slot" id="title-slot">
+  <h1 class="title" id="title"><a href="#top">Simply Said</a></h1>
+</div>
+
+<section class="hero" aria-label="Simply Said">
+  <div class="tagline-slot">
+    <p class="tagline" id="tagline">Simply Red tributeband</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn" href="#boeken">Boek ons</a>
+    <!-- PLACEHOLDER: social links, fill in the real addresses (and drop the ones the band doesn't have) -->
+    <div class="hero-socials">
+      <a class="social" href="#" aria-label="Simply Said op Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+      <a class="social" href="#" aria-label="Simply Said op Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3h-2.5A4.5 4.5 0 0 0 10 7.5V10H7.5v3.5H10V21h3.5v-7.5H16l.75-3.5H13.5V7.75c0-.69.56-1.25 1.25-1.25H17z"/></svg></a>
+      <a class="social" href="#" aria-label="Simply Said op YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <svg aria-hidden="true" width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="#7A7A80" stroke-width="1.5"><rect x="4" y="7" width="32" height="26" rx="2"></rect><circle cx="14" cy="16" r="3"></circle><path d="M4 30 L15 21 L22 27 L29 20 L36 27"></path></svg>
+    <span>Bandfoto</span>
+    <!-- PLACEHOLDER: put the band photo at assets/bandfoto.jpg. Until it exists, the grey box above stays visible. -->
+    <img src="assets/bandfoto.jpg" alt="Simply Said live" onerror="this.remove()">
+  </div>
+</section>
+
 <main>
-  <section id="top" class="hero">
-    <div class="hero-text">
-      <h1>Simply Said</h1>
-      <p>Simply Red tributeband</p>
-    </div>
-    <div class="hero-photo">
-      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="#7A7A80" stroke-width="1.5"><rect x="4" y="7" width="32" height="26" rx="2"></rect><circle cx="14" cy="16" r="3"></circle><path d="M4 30 L15 21 L22 27 L29 20 L36 27"></path></svg>
-      <span>Bandfoto</span>
-      <!-- Put the band photo at assets/bandfoto.jpg. Until it exists, the grey placeholder above stays visible. -->
-      <img src="assets/bandfoto.jpg" alt="Simply Said" onerror="this.remove()">
+  <section class="intro section" id="over">
+    <h2 class="sr-only">Over Simply Said</h2>
+    <div class="wrap intro-grid">
+      <p class="lead">Die fluwelen stem, warme blazers en songs die iedereen kan meezingen. Simply Said brengt de muziek van Simply Red live, met acht muzikanten en veel liefde voor het origineel.</p>
+      <!-- the main video: MAIN_VIDEO in script.js -->
+      <div id="main-video"></div>
     </div>
   </section>
 
-  <section id="video" class="main-video" aria-label="Video">
-    <div id="main-video"></div>
-  </section>
-
-  <section id="agenda" class="section">
-    <div class="section-title"><h2>Agenda</h2></div>
-    <div class="agenda-head" aria-hidden="true">
-      <span>Datum</span>
-      <span>Locatie</span>
-      <span>Plaats</span>
-      <span>Tijd</span>
+  <section class="section" id="agenda">
+    <div class="wrap">
+      <div class="section-title"><h2>Agenda</h2></div>
+      <div class="narrow">
+        <div class="shows" id="shows" aria-live="polite">
+          <p class="state">Agenda laden…</p>
+        </div>
+        <div class="past" id="past" hidden>
+          <h3>Hier speelden we al</h3>
+          <ul class="past-list" id="past-list"></ul>
+          <button class="past-more" id="past-more" type="button" aria-controls="past-list" aria-expanded="false" hidden>Bekijk alle optredens</button>
+        </div>
+      </div>
     </div>
-    <ul id="agenda-list" class="agenda-list"></ul>
   </section>
 
-  <section id="videos" class="section">
-    <div class="section-title"><h2>Videos</h2></div>
-    <div id="video-grid" class="video-grid"></div>
+  <section class="section band" id="band">
+    <div class="wrap">
+      <div class="section-title"><h2>De band</h2></div>
+      <!-- the members: MEMBERS in script.js -->
+      <div class="members" id="members"></div>
+    </div>
+  </section>
+
+  <section class="section" id="media">
+    <div class="wrap">
+      <div class="section-title"><h2>Media</h2></div>
+      <!-- the videos: VIDEOS in script.js, the photos: PHOTOS in script.js -->
+      <div class="videos" id="videos"></div>
+      <div class="photos" id="photos"></div>
+    </div>
+  </section>
+
+  <section class="section book" id="boeken">
+    <div class="wrap">
+      <div class="section-title"><h2>Boek ons</h2></div>
+      <div class="book-grid">
+        <div>
+          <p class="book-lead">Een avond vol soul, van ingetogen ballads tot de nummers waarop iedereen danst.</p>
+          <p class="book-text">Simply Said is een achtkoppige tributeband die de grote hits van Simply Red live brengt: op je feest, gala of bedrijfsevent, of gewoon in een concertzaal. Laat ons weten wanneer en waar, dan stemmen we de avond graag op jullie af.</p>
+          <ul class="stats">
+            <li><b>1u30</b><span>live show</span></li>
+            <li><b>8</b><span>muzikanten</span></li>
+            <li><b>100%</b><span>soul</span></li>
+          </ul>
+          <!-- PLACEHOLDER: the band's e-mail address and phone number, in the text and in the mailto/tel links -->
+          <dl class="contact">
+            <div>
+              <dt>E-mail</dt>
+              <dd><a href="mailto:naam@voorbeeld.be?subject=Boeking%20Simply%20Said&body=Hallo%20Simply%20Said%2C%0A%0AWe%20willen%20jullie%20graag%20boeken.%0A%0ADatum%3A%20%0ALocatie%3A%20%0ASoort%20evenement%3A%20%0ATelefoon%3A%20%0A">naam@voorbeeld.be</a></dd>
+            </div>
+            <div>
+              <dt>Telefoon</dt>
+              <dd><a href="tel:+32400000000">0400 00 00 00</a></dd>
+            </div>
+          </dl>
+        </div>
+        <div class="songs">
+          <h3>Uit ons repertoire</h3>
+          <!-- the year is the year of the Simply Red album the song is on -->
+          <ol>
+            <li>Holding Back the Years <small>1985</small></li>
+            <li>Stars <small>1991</small></li>
+            <li>Something Got Me Started <small>1991</small></li>
+            <li>Money’s Too Tight (to Mention) <small>1985</small></li>
+            <li>Sunrise <small>2003</small></li>
+          </ol>
+          <p class="more">…en nog veel meer Simply Red, van de jaren tachtig tot nu. De volledige setlist sturen we je graag door.</p>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <span>© <span id="year">2026</span> Simply Said</span>
-  <span>Een Simply Red tributeband</span>
+  <div class="wrap foot">
+    <a class="foot-name" href="#top">Simply Said</a>
+    <!-- PLACEHOLDER: the same social links as in the hero -->
+    <div class="foot-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Simply Said · Een Simply Red tributeband</p>
+  </div>
 </footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto bekijken" hidden>
+  <button class="lb-close" type="button" aria-label="Sluiten">×</button>
+  <button class="lb-prev" type="button" aria-label="Vorige foto">‹</button>
+  <img id="lb-img" alt="">
+  <p class="lb-count" id="lb-count" aria-hidden="true"></p>
+  <button class="lb-next" type="button" aria-label="Volgende foto">›</button>
+</div>
 
 <script src="script.js"></script>
 </body>
